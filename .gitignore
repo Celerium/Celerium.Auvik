@@ -2,12 +2,12 @@
 build/*_Results.xml
 TestResults.xml
 
-# Temporary documentation build files
-docs/temp/
-
 # Local secrets & configuration
 .env
 *.secret
 
 # Files moved aside by the build scripts (git history keeps the originals)
 build/Archive/
+
+# Temporary documentation build files
+docs/temp/
