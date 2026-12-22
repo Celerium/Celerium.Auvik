@@ -150,6 +150,32 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
             $AuvikModuleUserName | Should -Be 'user@example.com'
         }
 
+        It "Does not remove the folder or call the variable removal functions with -WhatIf & -AndVariables" {
+            $WhatIfPath = Join-Path -Path $TestDrive -ChildPath 'WhatIfSettings'
+            New-Item -Path $WhatIfPath -ItemType Directory -Force > $null
+            Mock Remove-AuvikApiKey -ModuleName $ModuleName { }
+            Mock Remove-AuvikBaseURI -ModuleName $ModuleName { }
+
+            Remove-AuvikModuleSetting -AuvikConfigPath $WhatIfPath -AndVariables -WhatIf *> $null
+
+            $WhatIfPath | Should -Exist
+            Should -Invoke Remove-AuvikApiKey -ModuleName $ModuleName -Times 0 -Exactly
+            Should -Invoke Remove-AuvikBaseURI -ModuleName $ModuleName -Times 0 -Exactly
+        }
+
+        It "Removes the folder & calls the variable removal functions with -AndVariables" {
+            $RemovePath = Join-Path -Path $TestDrive -ChildPath 'RemoveSettings'
+            New-Item -Path $RemovePath -ItemType Directory -Force > $null
+            Mock Remove-AuvikApiKey -ModuleName $ModuleName { }
+            Mock Remove-AuvikBaseURI -ModuleName $ModuleName { }
+
+            Remove-AuvikModuleSetting -AuvikConfigPath $RemovePath -AndVariables | Out-Null
+
+            $RemovePath | Should -Not -Exist
+            Should -Invoke Remove-AuvikApiKey -ModuleName $ModuleName -Times 1 -Exactly
+            Should -Invoke Remove-AuvikBaseURI -ModuleName $ModuleName -Times 1 -Exactly
+        }
+
         It "Warns without an error when the folder does not exist" {
             $MissingPath = Join-Path -Path $TestDrive -ChildPath 'DoesNotExist'
 

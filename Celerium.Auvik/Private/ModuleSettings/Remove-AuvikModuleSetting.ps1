@@ -60,18 +60,28 @@ function Remove-AuvikModuleSetting {
 
         if (Test-Path $AuvikConfigPath) {
 
-            Remove-Item -Path $AuvikConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($AuvikConfigPath, 'Remove the Celerium.Auvik configuration folder')) {
 
-            If ($AndVariables) {
-                Remove-AuvikApiKey
-                Remove-AuvikBaseURI
-            }
+                try {
+                    Remove-Item -Path $AuvikConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.Auvik configuration folder could not be removed from [ $AuvikConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if (!(Test-Path $AuvikConfigPath)) {
-                Write-Output "The Celerium.Auvik configuration folder has been removed successfully from [ $AuvikConfigPath ]"
-            }
-            else {
-                Write-Error "The Celerium.Auvik configuration folder could not be removed from [ $AuvikConfigPath ]"
+                if ($AndVariables) {
+                    Remove-AuvikApiKey
+                    Remove-AuvikBaseURI
+                }
+
+                if (!(Test-Path $AuvikConfigPath)) {
+                    Write-Output "The Celerium.Auvik configuration folder has been removed successfully from [ $AuvikConfigPath ]"
+                }
+                else {
+                    Write-Error "The Celerium.Auvik configuration folder could not be removed from [ $AuvikConfigPath ]"
+                }
+
             }
 
         }

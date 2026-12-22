@@ -32,10 +32,10 @@ If the feature is accepted and I have time to test, the pull request will be app
 
 The public functions of this module are **generated** from the Auvik v1 OpenAPI spec ([docs/Auvik-v1.json](https://github.com/Celerium/Celerium.Auvik/blob/main/docs/Auvik-v1.json)). The CI workflow regenerates them and fails when the committed files are different.
 
-* **Do not edit the generated public functions by hand** (`Celerium.Auvik/Public/**`, the export lists of `Celerium.Auvik.psd1`, and `docs/endpoints.csv`). Change `build/New-PublicFunctions.ps1` or the spec instead and then run it:
+* **Do not edit the generated public functions by hand** (`Celerium.Auvik/Public/**`, the export lists of `Celerium.Auvik.psd1`, and `docs/endpoints.csv`). Change `build/New-Command.ps1` or the spec instead and then run it:
 
   ```powershell
-  ./build/New-PublicFunctions.ps1
+  ./build/New-Command.ps1
   ```
 
 * The spec can be refreshed & compared to the online version with `build/Get-AuvikSpec.ps1` & `build/Compare-AuvikSpec.ps1`.

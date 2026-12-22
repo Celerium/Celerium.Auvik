@@ -107,16 +107,8 @@ try {
     Update-Metadata -Path $ModulePathBuilt -PropertyName NestedModules -Value  @()
     (Get-Content -Path $ModulePathBuilt -Raw) -replace 'NestedModules = @\(\)', '# NestedModules = @()' | Set-Content -Path $ModulePathBuilt
 
-    # The OpenAPI spec (newest Auvik-<version>.json in the docs folder) is part of the built module
-    $SpecFile = Get-ChildItem -Path (Join-Path -Path $RootPath -ChildPath 'docs') -Filter 'Auvik-*.json' -File -ErrorAction SilentlyContinue |
-                    Sort-Object -Property @{ Expression = { $Text = $_.BaseName -replace '^Auvik-v?', ''; if ($Text -match '^\d+$') { $Text += '.0' }; $Parsed = $null; if ([System.Version]::TryParse($Text, [ref]$Parsed)) { $Parsed } else { [System.Version]'0.0' } } }, LastWriteTime -Descending |
-                        Select-Object -First 1
-
-    if ($SpecFile) {
-        Copy-Item -Path $SpecFile.FullName -Destination (Split-Path -Path $ModulePathBuilt -Parent) -Force
-        Write-Verbose "Copied the OpenAPI spec [ $($SpecFile.Name) ] to the built module"
-    }
-    else { Write-Warning 'No OpenAPI spec was found in the docs folder, the built module does not include the spec' }
+    # The API spec is not copied into the built module, the module does not read it at runtime
+    # The spec stays in the repository (docs folder) where the build & spec scripts use it
 
 }
 catch {

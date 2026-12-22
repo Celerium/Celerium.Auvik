@@ -760,7 +760,7 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
 
             $Result | Should -Not -BeNullOrEmpty -Because 'the online spec should be downloaded'
 
-            $Result.Differs | Should -BeFalse -Because "docs\Auvik-v1.json should match the online spec, run build\Get-AuvikSpec.ps1 & build\New-PublicFunctions.ps1 (endpoints added: $($Result.EndpointsAdded -join ', '); removed: $($Result.EndpointsRemoved -join ', '); changed: $($Result.EndpointsChanged -join ', '))"
+            $Result.Differs | Should -BeFalse -Because "docs\Auvik-v1.json should match the online spec, run build\Get-AuvikSpec.ps1 & build\New-Command.ps1 (endpoints added: $($Result.EndpointsAdded -join ', '); removed: $($Result.EndpointsRemoved -join ', '); changed: $($Result.EndpointsChanged -join ', '))"
 
         }
 

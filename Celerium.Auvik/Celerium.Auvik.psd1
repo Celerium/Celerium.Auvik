@@ -6,7 +6,7 @@
 # Generated on: 2025-02-26
 #
 # The NestedModules, FunctionsToExport, & AliasesToExport entries are kept in sync with the module
-# files by the build\New-PublicFunctions.ps1 script
+# files by the build\New-Command.ps1 script
 #
 
 @{

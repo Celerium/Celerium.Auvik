@@ -1,4 +1,4 @@
-name: API spec
+name: APISpec
 
 # Compares docs/Auvik-v1.json with the online Auvik v1 OpenAPI spec every week
 # When the specs are different the latest spec is downloaded, the public functions are regenerated,
@@ -50,7 +50,7 @@ jobs:
         if: steps.compare.outputs.differs == 'true'
         run: |
           ./build/Get-AuvikSpec.ps1
-          ./build/New-PublicFunctions.ps1
+          ./build/New-Command.ps1
 
       - name: Create a pull request
         if: steps.compare.outputs.differs == 'true'
@@ -62,6 +62,6 @@ jobs:
           body: |
             The online Auvik v1 OpenAPI spec is different than `docs/Auvik-v1.json`.
 
-            This pull request was created by the `API spec` workflow, it contains the latest spec & the regenerated public functions, manifest, & `docs/endpoints.csv`.
+            This pull request was created by the `APISpec` workflow, it contains the latest spec & the regenerated public functions, manifest, & `docs/endpoints.csv`.
             Review the changes & the test results before merging.
           labels: api-spec

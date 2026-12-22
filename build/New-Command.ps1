@@ -2,7 +2,7 @@
 .NOTES
     Copyright 1990-2025 Celerium
 
-    NAME: New-PublicFunctions.ps1
+    NAME: New-Command.ps1
     Type: PowerShell
 
         AUTHOR:  David Schulte
@@ -15,7 +15,7 @@
     Generates the public functions from the Auvik OpenAPI spec
 
 .DESCRIPTION
-    The New-PublicFunctions.ps1 script reads the Auvik v1 OpenAPI (3.0) json file and generates
+    The New-Command.ps1 script reads the Auvik v1 OpenAPI (3.0) json file and generates
     a public function for every endpoint in the spec
 
     - GET endpoints are generated as Get-Auvik* functions
@@ -50,12 +50,12 @@
     Base uri of the GitHub pages site which is used for the help .LINK values
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1
+    .\New-Command.ps1
 
     Regenerates every public function, the module manifest entries, & the endpoints.csv file
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1 -WhatIf
+    .\New-Command.ps1 -WhatIf
 
     Shows what would be generated without writing any files
 
@@ -263,7 +263,7 @@ function Format-HelpBlock {
     (($Text -split "`n") | ForEach-Object { if ($_ -eq '') { '' } else { $Pad + $_ } }) -join "`n"
 }
 
-function Sort-Ordinal {
+function Get-OrdinalSortedItem {
     # Culture independent sorting so that Windows, Linux, & macOS generate identical files
     param (
         [object[]]$Items,
@@ -428,7 +428,7 @@ function Get-ParameterModel {
         if ($PathParameters | Where-Object { $_.Name -ieq $Parameter.Name }) { $Parameter.Name = $Parameter.Name + 'Filter' }
     }
 
-    $Query = @(Sort-Ordinal -Items @($Parameters | Where-Object In -eq 'query') -Key { $_.Name.ToLowerInvariant() })
+    $Query = @(Get-OrdinalSortedItem -Items @($Parameters | Where-Object In -eq 'query') -Key { $_.Name.ToLowerInvariant() })
 
     # Paging parameters are always last
     $Paging     = @($Query | Where-Object { $_.ApiName -like 'page[[]*' })
@@ -503,7 +503,7 @@ $PrivateFunctions   = foreach ($File in $PrivateFiles) {
 
 $Endpoints = [System.Collections.Generic.List[object]]::new()
 
-foreach ($SpecPath in (Sort-Ordinal -Items @($Spec.paths.Keys))) {
+foreach ($SpecPath in (Get-OrdinalSortedItem -Items @($Spec.paths.Keys))) {
 
     # The version is part of the path in the online spec & part of the server url in older copies of it
     $Path = $SpecPath -replace "^/$ApiVersion(?=/)", ''
@@ -631,7 +631,7 @@ foreach ($Endpoint in $Endpoints) {
 
 }
 
-$Units = @(Sort-Ordinal -Items @($Units) -Key { "$($_.Category)|$($_.Function)" })
+$Units = @(Get-OrdinalSortedItem -Items @($Units) -Key { "$($_.Category)|$($_.Function)" })
 
 $Duplicates = $Units | Group-Object -Property Function | Where-Object { $_.Count -gt 1 -or $_.Name -in $Reserved }
 if ($Duplicates) { throw "Unable to create unique function names for [ $($Duplicates.Name -join ', ') ]" }
@@ -992,11 +992,11 @@ Write-Verbose " - (5/5) - $(Get-Date -Format MM-dd-HH:mm) - Updating module mani
 
 $ModuleFileEntries = @(
     foreach ($File in $PrivateFiles) { 'Private/' + (($File.FullName.Substring($ModulePath.Length + 1)) -replace '^Private[\\/]', '' -replace '\\', '/') }
-    foreach ($File in (Sort-Ordinal -Items @($GeneratedFiles) -Key { $_ -replace '\\', '/' })) { 'Public/' + (($File.Substring($PublicPath.Length + 1)) -replace '\\', '/') }
+    foreach ($File in (Get-OrdinalSortedItem -Items @($GeneratedFiles) -Key { $_ -replace '\\', '/' })) { 'Public/' + (($File.Substring($PublicPath.Length + 1)) -replace '\\', '/') }
 )
 
 $NestedModules      = ($ModuleFileEntries | ForEach-Object { "        '$_'" }) -join ",`n"
-$ExportedFunctions  = (@(Sort-Ordinal -Items @((@($PrivateFunctions.Name) + @($Units.Function) | Select-Object -Unique))) | ForEach-Object { "        '$_'" }) -join ",`n"
+$ExportedFunctions  = (@(Get-OrdinalSortedItem -Items @((@($PrivateFunctions.Name) + @($Units.Function) | Select-Object -Unique))) | ForEach-Object { "        '$_'" }) -join ",`n"
 
 $PrivateAliases = foreach ($File in $PrivateFiles) {
     $Ast = [System.Management.Automation.Language.Parser]::ParseFile($File.FullName, [ref]$null, [ref]$null)
@@ -1008,7 +1008,7 @@ $PrivateAliases = foreach ($File in $PrivateFiles) {
 }
 
 $AllAliases         = @(@($PrivateAliases) + @($Units.Aliases) | Where-Object { $_ } | Select-Object -Unique)
-$ExportedAliases    = (@(Sort-Ordinal -Items $AllAliases) | ForEach-Object { "        '$_'" }) -join ",`n"
+$ExportedAliases    = (@(Get-OrdinalSortedItem -Items $AllAliases) | ForEach-Object { "        '$_'" }) -join ",`n"
 
 if ($PSCmdlet.ShouldProcess($ManifestPath, 'Update NestedModules, FunctionsToExport, & AliasesToExport')) {
 
@@ -1025,7 +1025,7 @@ if ($PSCmdlet.ShouldProcess($ManifestPath, 'Update NestedModules, FunctionsToExp
 # endpoints.csv
 $CsvRows = [System.Collections.Generic.List[object]]::new()
 
-foreach ($Function in (Sort-Ordinal -Items @($PrivateFunctions) -Key { $_.File.FullName -replace '\\', '/' })) {
+foreach ($Function in (Get-OrdinalSortedItem -Items @($PrivateFunctions) -Key { $_.File.FullName -replace '\\', '/' })) {
 
     $Method = switch -Regex ($Function.Name) {
         '^(Get|Test|Invoke|ConvertTo|Import)-'          { 'GET' }
@@ -1037,7 +1037,7 @@ foreach ($Function in (Sort-Ordinal -Items @($PrivateFunctions) -Key { $_.File.F
 
 }
 
-foreach ($Endpoint in (Sort-Ordinal -Items @($Endpoints) -Key { "$($_.Path)|$(@('GET','POST','PUT','PATCH','DELETE').IndexOf($_.Method))" })) {
+foreach ($Endpoint in (Get-OrdinalSortedItem -Items @($Endpoints) -Key { "$($_.Path)|$(@('GET','POST','PUT','PATCH','DELETE').IndexOf($_.Method))" })) {
 
     $Notes = [System.Collections.Generic.List[string]]::new()
 

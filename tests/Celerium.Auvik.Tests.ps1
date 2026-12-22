@@ -316,16 +316,13 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
 
     Context "[ $ModuleName.psd1 ] module import test" {
 
-        It "Module contains only PowerShell files (& the OpenAPI spec in the built module)" {
-            $Allowed = @('.ps1', '.psm1', '.psd1')
-            if ($BuildTarget -eq 'built') { $Allowed += '.json' }
-
-            $Extensions = @($ModuleFiles | ForEach-Object { $_.Extension.ToLowerInvariant() } | Sort-Object -Unique)
-            @($Extensions | Where-Object { $_ -notin $Allowed }) | Should -BeNullOrEmpty
+        It "Module contains only PowerShell files" {
+            # The API spec stays in the docs folder, the built module does not contain it
+            ($ModuleFiles | Group-Object Extension).Name | ForEach-Object { $_ | Should -BeIn @('.ps1', '.psm1', '.psd1') }
         }
 
-        It "The built module includes the OpenAPI spec" -Skip:($BuildTarget -ne 'built') {
-            @($ModuleFiles | Where-Object { $_.Name -like 'Auvik-*.json' }).Count | Should -Be 1
+        It "Built module is self-contained (one psd1 & one psm1)" -Skip:($BuildTarget -ne 'built') {
+            @($ModuleFiles).Count | Should -Be 2
         }
 
         It "Module files exist" {

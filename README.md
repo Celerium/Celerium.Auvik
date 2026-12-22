@@ -406,15 +406,15 @@ The public functions are generated from the Auvik OpenAPI spec, so they should n
 |----------------------------|-----------------------------------------------------------------------------------------------------|
 |`Get-AuvikSpec.ps1`     |Downloads the online spec (`https://auvikapi.us1.my.auvik.com/spec`) to `docs/Auvik-v1.json`, a different existing spec is copied to `build/Archive/` first|
 |`Compare-AuvikSpec.ps1`  |Compares the local spec to the online spec & lists the endpoints & schemas that changed              |
-|`New-PublicFunctions.ps1`   |Regenerates the public functions, the export lists of the module manifest, & `docs/endpoints.csv`    |
+|`New-Command.ps1`   |Regenerates the public functions, the export lists of the module manifest, & `docs/endpoints.csv`    |
 
 ```posh
 ./build/Compare-AuvikSpec.ps1
 ./build/Get-AuvikSpec.ps1
-./build/New-PublicFunctions.ps1
+./build/New-Command.ps1
 ```
 
-To change how a function looks, change `build/New-PublicFunctions.ps1` and run it again instead of editing the functions. The [API spec workflow](#github-workflows) runs the comparison every week.
+To change how a function looks, change `build/New-Command.ps1` and run it again instead of editing the functions. The [API spec workflow](#github-workflows) runs the comparison every week.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -452,10 +452,11 @@ Azure Pipelines is no longer used, all automation runs in [GitHub Actions](https
 |Workflow         |File             |Description                                                                                                    |
 |-----------------|-----------------|---------------------------------------------------------------------------------------------------------------|
 |CI               |`ci.yml`         |Checks that the generated code is up to date, builds the module, & runs the Pester tests on Windows PowerShell 5.1, Windows PowerShell 7+, Linux, & macOS|
-|Documentation    |`docs.yml`       |Regenerates the GitHub pages documentation in `docs/`                                                          |
-|Release          |`release.yml`    |Builds, tests, & publishes the module to the PowerShell Gallery when a version tag such as `v2.0.0` is pushed  |
+|Documentation    |`docs.yml`       |Regenerates the GitHub pages documentation in `docs/` on every push to `main`                                  |
+|ChangeLog        |`changelog.yml`  |Adds the latest release to `CHANGELOG.md` after the `Release` workflow completes successfully                    |
+|Release          |`release.yml`    |Builds, tests, & publishes the module to the PowerShell Gallery when a version tag such as `v2.0.0` is pushed or the workflow is run manually, a push to `main` is a dry run|
 |PSScriptAnalyzer |`powershell.yml` |Runs PSScriptAnalyzer & uploads the results to GitHub code scanning                                            |
-|API spec         |`api-spec.yml`   |Weekly comparison of `docs/Auvik-v1.json` with the online Auvik spec                                           |
+|APISpec          |`api-spec.yml`   |Weekly comparison of `docs/Auvik-v1.json` with the online Auvik spec                                           |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

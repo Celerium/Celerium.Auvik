@@ -283,7 +283,7 @@ try {
 
     if ($Detailed) { $Result | Add-Member -NotePropertyName Changes -NotePropertyValue @($Changes | Sort-Object Pointer) }
 
-    if ($Result.Differs) { Write-Warning "The local spec [ $LocalPath ] is different than the online spec. Run Get-AuvikSpec.ps1 & New-PublicFunctions.ps1 to update the module" }
+    if ($Result.Differs) { Write-Warning "The local spec [ $LocalPath ] is different than the online spec. Run Get-AuvikSpec.ps1 & New-Command.ps1 to update the module" }
     else { Write-Verbose 'The local spec matches the online spec' }
 
     $Result

@@ -304,7 +304,7 @@ function Get-TestEndpointData {
 }
 
 function ConvertTo-TestPascalCase {
-    # Same conversion that build\New-PublicFunctions.ps1 uses: filter[deviceType] -> FilterDeviceType
+    # Same conversion that build\New-Command.ps1 uses: filter[deviceType] -> FilterDeviceType
     param ([string]$Text)
 
     $Parts = $Text -split '[^A-Za-z0-9]+' | Where-Object { $_ }
@@ -357,7 +357,7 @@ function Get-TestEndpointModel {
     <#
         Combines a row of endpoints.csv with the operation of the spec into everything needed to test a function
 
-        The PowerShell parameter names follow the same rules as build\New-PublicFunctions.ps1: the PascalCase of the API
+        The PowerShell parameter names follow the same rules as build\New-Command.ps1: the PascalCase of the API
         name, with the suffix [ Value ] when it collides with a common parameter & the suffix [ Filter ] when it
         collides with a path parameter
     #>

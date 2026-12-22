@@ -15,7 +15,7 @@
     Every path & method of docs\Auvik-v1.json (without the leading /v1) must have a function in
     docs\endpoints.csv & every function in docs\endpoints.csv must exist in the module
 
-    These tests fail when the spec & the generated code drift apart. Run build\New-PublicFunctions.ps1
+    These tests fail when the spec & the generated code drift apart. Run build\New-Command.ps1
     to generate the functions again
 
 .PARAMETER ModuleName
