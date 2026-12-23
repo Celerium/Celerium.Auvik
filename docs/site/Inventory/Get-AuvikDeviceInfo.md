@@ -25,13 +25,14 @@ Get-AuvikDeviceInfo [-Include <string>] [-FieldsDeviceDetail <string>] [-FilterN
  [-FilterDeviceType <string>] [-FilterMakeModel <string>] [-FilterVendorName <string>]
  [-FilterOnlineStatus <string>] [-FilterModifiedAfter <datetime>] [-FilterNotSeenSince <datetime>]
  [-FilterStateKnown <bool>] [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>]
- [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
 Get-AuvikDeviceInfo [-Id] <string> [-Include <string>] [-FieldsDeviceDetail <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

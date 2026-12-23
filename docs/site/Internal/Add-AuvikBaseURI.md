@@ -21,7 +21,7 @@ Sets the base URI for the Auvik API connection
 ### Set (Default)
 
 ```
-Add-AuvikBaseURI [[-BaseUri] <string>] [[-DataCenter] <string>]
+Add-AuvikBaseURI [[-BaseUri] <string>] [[-DataCenter] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -24,13 +24,13 @@ Read Multiple Entity Notes / Read a Single Entity Note
 Get-AuvikEntityNote [-FilterEntityId <string>] [-FilterEntityType <string>]
  [-FilterEntityName <string>] [-FilterLastModifiedBy <string>] [-FilterModifiedAfter <datetime>]
  [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>]
- [-PageBefore <string>] [-AllResults]
+ [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikEntityNote [-Id] <string>
+Get-AuvikEntityNote [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

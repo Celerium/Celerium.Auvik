@@ -22,7 +22,7 @@ Exports the Auvik BaseURI, API, & JSON configuration information to file
 
 ```
 Export-AuvikModuleSetting [-AuvikConfigPath <string>] [-AuvikConfigFile <string>] [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Removes the Auvik API username & API key global variables
 ### Destroy (Default)
 
 ```
-Remove-AuvikAPIKey [-WhatIf] [-Confirm]
+Remove-AuvikAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

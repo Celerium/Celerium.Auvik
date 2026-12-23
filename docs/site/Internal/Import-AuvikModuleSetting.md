@@ -22,6 +22,7 @@ Imports the Auvik BaseURI, API, & JSON configuration information to the current 
 
 ```
 Import-AuvikModuleSetting [-AuvikConfigPath <string>] [-AuvikConfigFile <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

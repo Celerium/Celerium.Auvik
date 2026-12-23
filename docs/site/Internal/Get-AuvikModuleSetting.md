@@ -21,13 +21,13 @@ Gets the saved Auvik configuration settings
 ### Index (Default)
 
 ```
-Get-AuvikModuleSetting [-AuvikConfigPath <string>] [-AuvikConfigFile <string>]
+Get-AuvikModuleSetting [-AuvikConfigPath <string>] [-AuvikConfigFile <string>] [<CommonParameters>]
 ```
 
 ### show
 
 ```
-Get-AuvikModuleSetting [-OpenConfigFile]
+Get-AuvikModuleSetting [-OpenConfigFile] [<CommonParameters>]
 ```
 
 ## ALIASES

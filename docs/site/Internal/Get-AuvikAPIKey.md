@@ -21,7 +21,7 @@ Gets the Auvik API username & API key global variables
 ### Index (Default)
 
 ```
-Get-AuvikAPIKey [-AsPlainText]
+Get-AuvikAPIKey [-AsPlainText] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,6 +23,7 @@ Read Multiple ASM Clients' Info
 ```
 Get-AuvikASMClient [[-Include] <string>] [[-FilterQueryDate] <datetime>] [[-PageFirst] <long>]
  [[-PageAfter] <string>] [[-PageLast] <long>] [[-PageBefore] <string>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

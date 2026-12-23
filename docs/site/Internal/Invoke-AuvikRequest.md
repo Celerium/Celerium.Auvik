@@ -23,6 +23,7 @@ Makes an API request
 ```
 Invoke-AuvikRequest [[-Method] <string>] [-ResourceUri] <string> [[-UriFilter] <hashtable>]
  [[-Data] <hashtable>] [[-MaxRetry] <int>] [[-RetryDelaySeconds] <int>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

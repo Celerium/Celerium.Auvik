@@ -24,12 +24,13 @@ Read Multiple Devices' Extended Details / Read a Single Device's Extended Detail
 Get-AuvikDeviceDetailExtended -FilterDeviceType <string> [-FilterModifiedAfter <datetime>]
  [-FilterNotSeenSince <datetime>] [-FilterStateKnown <bool>] [-Tenants <string[]>]
  [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikDeviceDetailExtended [-Id] <string>
+Get-AuvikDeviceDetailExtended [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

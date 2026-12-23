@@ -24,7 +24,7 @@ Read Device Statistics
 Get-AuvikDeviceStatistics [-StatId] <string> -FilterFromTime <datetime> -FilterInterval <string>
  [-FilterThruTime <datetime>] [-FilterDeviceType <string>] [-FilterDeviceId <string>]
  [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>]
- [-PageBefore <string>] [-AllResults]
+ [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

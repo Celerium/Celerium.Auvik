@@ -25,7 +25,7 @@ Get-AuvikASMApplication [-FilterClientId] <string> [[-FilterDateAddedBefore] <da
  [[-FilterDateAddedAfter] <datetime>] [[-FilterQueryDate] <datetime>]
  [[-FilterUserLastUsedAfter] <datetime>] [[-FilterUserLastUsedBefore] <datetime>]
  [[-Include] <string>] [[-PageFirst] <long>] [[-PageAfter] <string>] [[-PageLast] <long>]
- [[-PageBefore] <string>] [-AllResults]
+ [[-PageBefore] <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

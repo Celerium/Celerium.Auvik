@@ -24,7 +24,7 @@ Read Multiple ASM Licenses' Info
 Get-AuvikASMLicense [-FilterClientId] <string> [-FilterApplicationId] <string>
  [[-FilterEmail] <string>] [[-FilterLicenseType] <string>] [[-FilterLastLoginBefore] <datetime>]
  [[-FilterUnderutilizedOnly] <bool>] [[-PageFirst] <long>] [[-PageAfter] <string>]
- [[-PageLast] <long>] [[-PageBefore] <string>] [-AllResults]
+ [[-PageLast] <long>] [[-PageBefore] <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

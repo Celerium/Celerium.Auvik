@@ -24,7 +24,7 @@ Read String SNMP Poller Setting's History
 Get-AuvikSNMPPollerHistoryString [-FilterFromTime] <datetime> [-Tenants] <string[]>
  [[-FilterThruTime] <datetime>] [[-FilterCompact] <bool>] [[-FilterDeviceId] <string>]
  [[-FilterSnmpPollerSettingId] <string[]>] [[-PageFirst] <long>] [[-PageAfter] <string>]
- [[-PageLast] <long>] [[-PageBefore] <string>] [-AllResults]
+ [[-PageLast] <long>] [[-PageBefore] <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

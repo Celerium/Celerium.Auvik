@@ -22,6 +22,7 @@ Read Device Usage
 
 ```
 Get-AuvikBillingUsageDevice [-Id] <string> -FilterFromDate <datetime> -FilterThruDate <datetime>
+ [<CommonParameters>]
 ```
 
 ## ALIASES

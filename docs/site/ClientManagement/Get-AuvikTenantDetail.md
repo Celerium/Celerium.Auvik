@@ -22,12 +22,13 @@ Read Multiple Tenants Detail / Read Single Tenant Detail
 
 ```
 Get-AuvikTenantDetail -TenantDomainPrefix <string> [-FilterAvailableTenants <bool>]
+ [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikTenantDetail [-Id] <string> -TenantDomainPrefix <string>
+Get-AuvikTenantDetail [-Id] <string> -TenantDomainPrefix <string> [<CommonParameters>]
 ```
 
 ## ALIASES

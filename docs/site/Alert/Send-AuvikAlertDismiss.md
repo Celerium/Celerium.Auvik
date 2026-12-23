@@ -21,7 +21,7 @@ Dismiss an alert
 ### __AllParameterSets
 
 ```
-Send-AuvikAlertDismiss [-Id] <string> [-WhatIf] [-Confirm]
+Send-AuvikAlertDismiss [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,7 +23,7 @@ Read Service Statistics
 ```
 Get-AuvikServiceStatistics [-StatId] <string> -FilterFromTime <datetime> -FilterInterval <string>
  [-FilterThruTime <datetime>] [-FilterServiceId <string>] [-Tenants <string[]>] [-PageFirst <long>]
- [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

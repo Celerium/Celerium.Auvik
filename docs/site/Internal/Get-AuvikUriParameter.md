@@ -21,7 +21,7 @@ Translates the bound parameters of a function to API query parameters
 ### __AllParameterSets
 
 ```
-Get-AuvikUriParameter [-BoundParameter] <IDictionary> [-NameMap] <IDictionary>
+Get-AuvikUriParameter [-BoundParameter] <IDictionary> [-NameMap] <IDictionary> [<CommonParameters>]
 ```
 
 ## ALIASES

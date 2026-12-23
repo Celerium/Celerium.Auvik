@@ -23,13 +23,13 @@ Read Multiple Devices' Warranty Info / Read a Single Device's Warranty Info
 ```
 Get-AuvikDeviceWarranty [-FilterCoveredUnderWarranty <bool>] [-FilterCoveredUnderService <bool>]
  [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>]
- [-PageBefore <string>] [-AllResults]
+ [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikDeviceWarranty [-Id] <string>
+Get-AuvikDeviceWarranty [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -24,13 +24,14 @@ Read Multiple Networks' Info / Read a Single Network's Info
 Get-AuvikNetworkInfo [-Include <string>] [-FieldsNetworkDetail <string>]
  [-FilterNetworkType <string>] [-FilterScanStatus <string>] [-FilterDevices <string[]>]
  [-FilterModifiedAfter <datetime>] [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>]
- [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
 Get-AuvikNetworkInfo [-Id] <string> [-Include <string>] [-FieldsNetworkDetail <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,7 +22,7 @@ Read Multiple ASM Users' Info
 
 ```
 Get-AuvikASMUser [-FilterClientId] <string> [[-PageFirst] <long>] [[-PageAfter] <string>]
- [[-PageLast] <long>] [[-PageBefore] <string>] [-AllResults]
+ [[-PageLast] <long>] [[-PageBefore] <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

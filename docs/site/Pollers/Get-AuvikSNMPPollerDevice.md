@@ -25,6 +25,7 @@ Get-AuvikSNMPPollerDevice [-SnmpPollerSettingId] <string> -Tenants <string[]>
  [-FilterOnlineStatus <string>] [-FilterModifiedAfter <datetime>] [-FilterNotSeenSince <datetime>]
  [-FilterDeviceType <string>] [-FilterMakeModel <string>] [-FilterVendorName <string>]
  [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

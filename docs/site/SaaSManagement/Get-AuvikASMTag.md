@@ -23,6 +23,7 @@ Read Multiple ASM Tags' Info
 ```
 Get-AuvikASMTag [-FilterClientId] <string> [[-FilterApplicationId] <string>] [[-PageFirst] <long>]
  [[-PageAfter] <string>] [[-PageLast] <long>] [[-PageBefore] <string>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

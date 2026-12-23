@@ -24,7 +24,7 @@ Read Interface Statistics
 Get-AuvikInterfaceStatistics [-StatId] <string> -FilterFromTime <datetime> -FilterInterval <string>
  [-FilterThruTime <datetime>] [-FilterInterfaceType <string>] [-FilterInterfaceId <string>]
  [-FilterParentDevice <string>] [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>]
- [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

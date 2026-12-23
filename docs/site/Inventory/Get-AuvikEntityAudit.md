@@ -23,13 +23,13 @@ Read Multiple Entity Audits / Read a Single Entity Audit
 ```
 Get-AuvikEntityAudit [-FilterUser <string>] [-FilterCategory <string>] [-FilterStatus <string>]
  [-FilterModifiedAfter <datetime>] [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>]
- [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikEntityAudit [-Id] <string>
+Get-AuvikEntityAudit [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

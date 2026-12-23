@@ -21,13 +21,13 @@ Sets the API username and API key used to authenticate API calls
 ### AsPlainText (Default)
 
 ```
-Add-AuvikAPIKey -Username <string> [-ApiKey <string>]
+Add-AuvikAPIKey -Username <string> [-ApiKey <string>] [<CommonParameters>]
 ```
 
 ### SecureString
 
 ```
-Add-AuvikAPIKey -Username <string> [-ApiKeySecureString <securestring>]
+Add-AuvikAPIKey -Username <string> [-ApiKeySecureString <securestring>] [<CommonParameters>]
 ```
 
 ## ALIASES

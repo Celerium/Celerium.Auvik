@@ -21,7 +21,7 @@ Verify Credentials
 ### __AllParameterSets
 
 ```
-Get-AuvikAuthenticationVerify
+Get-AuvikAuthenticationVerify [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,7 +23,7 @@ Read Multiple ASM Security Logs' Info
 ```
 Get-AuvikASMSecurityLog [-FilterClientId] <string> [[-Include] <string>]
  [[-FilterQueryDate] <datetime>] [[-PageFirst] <long>] [[-PageAfter] <string>] [[-PageLast] <long>]
- [[-PageBefore] <string>] [-AllResults]
+ [[-PageBefore] <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

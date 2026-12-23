@@ -21,7 +21,7 @@ Converts uri filter parameters
 ### Convert (Default)
 
 ```
-ConvertTo-AuvikQueryString [[-UriFilter] <hashtable>] [-ResourceUri] <string>
+ConvertTo-AuvikQueryString [[-UriFilter] <hashtable>] [-ResourceUri] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

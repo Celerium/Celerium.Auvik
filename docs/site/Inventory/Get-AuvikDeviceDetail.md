@@ -24,13 +24,13 @@ Read Multiple Devices' Details / Read a Single Device's Details
 Get-AuvikDeviceDetail [-FilterManageStatus <bool>] [-FilterDiscoverySNMP <string>]
  [-FilterDiscoveryWMI <string>] [-FilterDiscoveryLogin <string>] [-FilterDiscoveryVMware <string>]
  [-FilterTrafficInsightsStatus <string>] [-Tenants <string[]>] [-PageFirst <long>]
- [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikDeviceDetail [-Id] <string>
+Get-AuvikDeviceDetail [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

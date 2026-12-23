@@ -25,6 +25,7 @@ Get-AuvikDeviceAvailabilityStatistics [-StatId] <string> -FilterFromTime <dateti
  -FilterInterval <string> [-FilterThruTime <datetime>] [-FilterDeviceType <string>]
  [-FilterDeviceId <string>] [-FilterOmitUndiscovered <bool>] [-Tenants <string[]>]
  [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

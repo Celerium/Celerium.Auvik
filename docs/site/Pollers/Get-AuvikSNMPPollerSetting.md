@@ -24,13 +24,13 @@ Read Multiple SNMP Poller Settings / Read Single SNMP Poller Setting
 Get-AuvikSNMPPollerSetting -Tenants <string[]> [-FilterDeviceId <string>] [-FilterUseAs <string>]
  [-FilterType <string>] [-FilterDeviceType <string>] [-FilterMakeModel <string>]
  [-FilterVendorName <string>] [-FilterOid <string>] [-FilterName <string>] [-PageFirst <long>]
- [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikSNMPPollerSetting [-SnmpPollerSettingId] <string>
+Get-AuvikSNMPPollerSetting [-SnmpPollerSettingId] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

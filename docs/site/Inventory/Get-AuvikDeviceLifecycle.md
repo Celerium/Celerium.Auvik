@@ -24,13 +24,13 @@ Read Multiple Devices' Lifecycle Info / Read a Single Device's Lifecycle Info
 Get-AuvikDeviceLifecycle [-FilterSalesAvailability <string>]
  [-FilterSoftwareMaintenanceStatus <string>] [-FilterSecuritySoftwareMaintenanceStatus <string>]
  [-FilterLastSupportStatus <string>] [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>]
- [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikDeviceLifecycle [-Id] <string>
+Get-AuvikDeviceLifecycle [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

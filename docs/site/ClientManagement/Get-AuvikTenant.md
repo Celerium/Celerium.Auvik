@@ -21,7 +21,7 @@ Read Multiple Tenants
 ### __AllParameterSets
 
 ```
-Get-AuvikTenant
+Get-AuvikTenant [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -24,12 +24,13 @@ Read Multiple Components' Info / Read a Single Component's Info
 Get-AuvikComponentInfo [-FilterModifiedAfter <datetime>] [-FilterDeviceId <string>]
  [-FilterDeviceName <string>] [-FilterCurrentStatus <string>] [-Tenants <string[]>]
  [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikComponentInfo [-Id] <string>
+Get-AuvikComponentInfo [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

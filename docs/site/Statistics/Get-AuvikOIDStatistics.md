@@ -23,7 +23,7 @@ Read OID Statistics
 ```
 Get-AuvikOIDStatistics [-StatId] <string> [-FilterDeviceId <string>] [-FilterDeviceType <string>]
  [-FilterOid <string>] [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>]
- [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

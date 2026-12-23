@@ -25,13 +25,13 @@ Get-AuvikAlertHistory [-FilterAlertDefinitionId <string>] [-FilterAlertSpecifica
  [-FilterSeverity <string>] [-FilterStatus <string>] [-FilterEntityId <string>]
  [-FilterDismissed <bool>] [-FilterDispatched <bool>] [-FilterDetectedTimeAfter <datetime>]
  [-FilterDetectedTimeBefore <datetime>] [-Tenants <string[]>] [-PageFirst <long>]
- [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikAlertHistory [-Id] <string>
+Get-AuvikAlertHistory [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

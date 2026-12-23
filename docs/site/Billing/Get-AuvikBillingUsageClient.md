@@ -22,7 +22,7 @@ Read Client Usage
 
 ```
 Get-AuvikBillingUsageClient [-FilterFromDate] <datetime> [-FilterThruDate] <datetime>
- [[-Tenants] <string[]>]
+ [[-Tenants] <string[]>] [<CommonParameters>]
 ```
 
 ## ALIASES

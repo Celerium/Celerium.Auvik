@@ -21,7 +21,7 @@ Shows the Auvik base URI global variable
 ### Index (Default)
 
 ```
-Get-AuvikBaseURI
+Get-AuvikBaseURI [<CommonParameters>]
 ```
 
 ## ALIASES

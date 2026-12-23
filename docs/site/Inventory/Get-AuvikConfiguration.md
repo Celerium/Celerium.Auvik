@@ -24,12 +24,13 @@ Read Multiple Device Configurations / Read a Single Device Configuration
 Get-AuvikConfiguration [-FilterDeviceId <string>] [-FilterBackupTimeAfter <datetime>]
  [-FilterBackupTimeBefore <datetime>] [-FilterIsRunning <bool>] [-Tenants <string[]>]
  [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>] [-PageBefore <string>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikConfiguration [-Id] <string>
+Get-AuvikConfiguration [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

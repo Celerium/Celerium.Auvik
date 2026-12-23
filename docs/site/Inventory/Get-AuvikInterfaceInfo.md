@@ -24,13 +24,13 @@ Read Multiple Interfaces Info / Read a Single Interfaces Info
 Get-AuvikInterfaceInfo [-FilterInterfaceType <string>] [-FilterParentDevice <string>]
  [-FilterAdminStatus <bool>] [-FilterOperationalStatus <string>] [-FilterModifiedAfter <datetime>]
  [-Tenants <string[]>] [-PageFirst <long>] [-PageAfter <string>] [-PageLast <long>]
- [-PageBefore <string>] [-AllResults]
+ [-PageBefore <string>] [-AllResults] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-AuvikInterfaceInfo [-Id] <string>
+Get-AuvikInterfaceInfo [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

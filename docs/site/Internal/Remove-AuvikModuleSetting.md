@@ -22,6 +22,7 @@ Removes the stored Auvik configuration folder
 
 ```
 Remove-AuvikModuleSetting [-AuvikConfigPath <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

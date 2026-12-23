@@ -21,7 +21,7 @@ Loads the Auvik module settings when the module is imported
 ### __AllParameterSets
 
 ```
-Initialize-AuvikModuleSetting
+Initialize-AuvikModuleSetting [<CommonParameters>]
 ```
 
 ## ALIASES

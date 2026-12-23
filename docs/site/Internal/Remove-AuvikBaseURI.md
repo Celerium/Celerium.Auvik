@@ -21,7 +21,7 @@ Removes the Auvik base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-AuvikBaseURI [-WhatIf] [-Confirm]
+Remove-AuvikBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
